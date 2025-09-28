@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS project;
+USE project;
+
+CREATE TABLE IF NOT EXISTS registration (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(16) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS content (
+    content_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    title VARCHAR(100) NOT NULL,
+    message VARCHAR(2500) NOT NULL,
+    created_at DATE NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES registration(id)
+);
+
+CREATE TABLE IF NOT EXISTS permissions (
+    user_id INT NOT NULL,
+    admin BOOLEAN NOT NULL,
+    post BOOLEAN NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES registration(id)
+);
+
+USE project;
+UPDATE permissions SET admin = 1 WHERE user_id = 1;
