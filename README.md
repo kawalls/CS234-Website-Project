@@ -1,6 +1,6 @@
 # Pindit
 
-Pindit is a web development project built for my CS Web Development course.  
+Pindit is a simple web development project I've created.
 The site allows users to create and share posts with captions, while providing administrative tools for managing content and accounts.  
 
 ## Features
